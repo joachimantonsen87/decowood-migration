@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Casos de éxito de migraciones a Shopify Plus desde PrestaShop y otras plataformas — datos reales, resultados y referencias para Decowood.">
+  <title>Migración a Shopify Plus — Casos de Éxito y Datos Reales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #008060;
+      --green-dark: #004c3f;
+      --green-light: #e6f5f0;
+      --accent: #5c6bc0;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #1a1a2e;
+      --text-secondary: #5a5a7a;
+      --border: #e8e8ef;
+      --shadow: 0 2px 12px rgba(0,0,0,0.06);
+      --shadow-hover: 0 8px 30px rgba(0,0,0,0.1);
+      --radius: 16px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 50%, #00a67e 100%);
+      color: white;
+      padding: 80px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%);
+    }
+    .hero-inner { position: relative; max-width: 720px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .hero p {
+      font-size: 17px;
+      opacity: 0.9;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* NAV PILLS */
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 24px 16px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-pills a {
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-pills a:hover {
+      color: var(--green-dark);
+      background: var(--green-light);
+    }
+
+    /* MAIN */
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+    section { padding: 56px 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      max-width: 640px;
+    }
+
+    /* CASE STUDY CARDS */
+    .case-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 20px;
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+    .case-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+    .case-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .case-brand { font-size: 20px; font-weight: 700; }
+    .case-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .tag-presta { background: #fce4ec; color: #c62828; }
+    .tag-magento { background: #fff3e0; color: #e65100; }
+    .tag-custom { background: #e8eaf6; color: #283593; }
+    .tag-spain { background: #fff9c4; color: #f57f17; }
+    .tag-france { background: #e3f2fd; color: #1565c0; }
+    .tag-furniture { background: #e8f5e9; color: #2e7d32; }
+    .tag-decor { background: #f3e5f5; color: #6a1b9a; }
+    .tag-usa { background: #e0f2f1; color: #00695c; }
+
+    .case-desc {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .metric {
+      background: var(--green-light);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .metric-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1.1;
+    }
+    .metric-label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .quote {
+      border-left: 3px solid var(--green);
+      padding: 12px 20px;
+      background: var(--green-light);
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      color: var(--text);
+      font-size: 14px;
+      margin: 16px 0;
+      line-height: 1.6;
+    }
+    .quote-author {
+      font-style: normal;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--green-dark);
+      margin-top: 6px;
+    }
+
+    .case-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+    .case-link:hover { text-decoration: underline; }
+
+    /* STATS GRID */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+    }
+    .stat-icon { font-size: 32px; margin-bottom: 8px; }
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* SEO SECTION */
+    .seo-point {
+      display: flex;
+      gap: 16px;
+      padding: 20px 0;
+      align-items: flex-start;
+    }
+    .seo-point + .seo-point { border-top: 1px solid var(--border); }
+    .seo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .seo-content h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .seo-content p { font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+
+    /* CHECKLIST */
+    .checklist {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .checklist-header {
+      background: var(--green-dark);
+      color: white;
+      padding: 20px 24px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .checklist-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .check { color: var(--green); font-weight: 700; font-size: 16px; flex-shrink: 0; }
+
+    /* COMPARISON TABLE */
+    .comparison {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .comparison th {
+      background: var(--green-dark);
+      color: white;
+      padding: 14px 20px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .comparison td {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .comparison tr:last-child td { border-bottom: none; }
+    .comparison tr:nth-child(even) { background: var(--bg); }
+    .yes { color: var(--green); font-weight: 700; }
+    .no { color: #c62828; font-weight: 600; }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: white;
+      text-align: center;
+      padding: 56px 24px;
+      border-radius: var(--radius);
+      margin: 40px 0;
+    }
+    .cta h2 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .cta p {
+      opacity: 0.9;
+      font-size: 15px;
+      margin-bottom: 24px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: white;
+      color: var(--green-dark);
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--green); text-decoration: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .hero { padding: 56px 20px 44px; }
+      .case-header { flex-direction: column; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .nav-pills { gap: 6px; padding: 16px 12px; }
+      .nav-pills a { padding: 6px 12px; font-size: 12px; }
+      section { padding: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">🚀 Preparado para Ecommalia × Decowood</div>
+      <h1>Migración de PrestaShop a Shopify Plus</h1>
+      <p>Casos de éxito reales, datos verificables y argumentos para tomar la mejor decisión. Sin miedo, con datos.</p>
+    </div>
+  </div>
+
+  <nav class="nav-pills">
+    <a href="#prestashop">🔄 Desde PrestaShop</a>
+    <a href="#hogar">🏠 Hogar y Decoración</a>
+    <a href="#spain">🇪🇸 Marcas Españolas</a>
+    <a href="#seo">📊 SEO y Orgánico</a>
+    <a href="#comparativa">⚖️ Comparativa</a>
+    <a href="#checklist">✅ Checklist</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- SECTION: PRESTA MIGRATIONS -->
+    <section id="prestashop">
+      <div class="section-label">🔄 Migraciones reales</div>
+      <h2 class="section-title">De PrestaShop a Shopify Plus</h2>
+      <p class="section-subtitle">Marcas que estuvieron en la misma situación que Decowood — y dieron el salto con éxito.</p>
+
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-brand">Morrison 👟</div>
+          <div class="case-tags">
+            <span class="tag tag-presta">PrestaShop → Shopify Plus</span>
+            <span class="tag tag-spain">España 🇪🇸</span>
+          </div>
+        </div>
+        <p class="case-desc">Marca española de sneakers con 500+ puntos de venta en Europa y 3 tiendas físicas. Sufrían caídas constantes en Black Friday y picos de tráfico. Migración con Reduncle (partner español).</p>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-value">+15%</div>
+            <div class="metric-label">Tasa de conversión</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">+10%</div>
+            <div class="metric-label">Ventas tiendas físicas</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">90 días</div>
+            <div class="metric-label">Duración migración</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">80%</div>
+            <div class="metric-label">Facturación día 1</div>
+          </div>
+        </div>
+        <div class="quote">
+          "Fue un proceso suave. Prácticamente apagamos Prestashop y arrancamos Shopify. La experiencia de usuario fue buena desde el principio y no perdimos facturación. Para mí, fue un gran logro."
+          <div class="quote-author">— Fundador de Morrison</div>
+        </div>
+        <a class="case-link" href="https://www.shopify.com/case-studies/morrison" target="_blank">Ver case study completo →</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-brand">Willemse 🌱</div>
+          <div class="case-tags">
+            <span class="tag tag-presta">PrestaShop → Shopify Plus</span>
+          </div>
+        </div>
+        <p class="case-desc">Retailer europeo que migró de PrestaShop a Shopify Plus en solo 4 meses. El dato clave: su tráfico orgánico no solo se mantuvo, sino que creció.</p>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-value">+10%</div>
+            <div class="metric-label">Tráfico orgánico post-migración</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">4 meses</div>
+            <div class="metric-label">Tiempo de migración</div>
+          </div>
+        </div>
+        <a class="case-link" href="https://www.shopify.com/case-studies" target="_blank">Ver más case studies →</a>
+      </div>
+    </section>
+
+    <!-- SECTION: HOME & DECOR -->
+    <section id="hogar">
+      <div class="section-label">🏠 Vertical similar</div>
+      <h2 class="section-title">Hogar, Decoración y Muebles</h2>
+      <p class="section-subtitle">Marcas del mismo sector que Decowood que ya operan en Shopify Plus con resultados excepcionales.</p>
+
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-brand">POLYWOOD 🪑</div>
+          <div class="case-tags">
+            <span class="tag tag-magento">Magento → Shopify</span>
+            <span class="tag tag-furniture">Muebles</span>
+            <span class="tag tag-usa">$500M+</span>
+          </div>
+        </div>
+        <p class="case-desc">El mayor fabricante DTC de mobiliario exterior de Norteamérica. Catálogo de 150.000+ variantes de producto. Fabricación integrada verticalmente. Migración desde una infraestructura Magento altamente customizada.</p>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-value">+22%</div>
+            <div class="metric-label">Conversión</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">+12%</div>
+            <div class="metric-label">Valor medio pedido</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">6 cifras</div>
+            <div class="metric-label">Reducción costes</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">100%</div>
+            <div class="metric-label">Dev a innovación</div>
+          </div>
+        </div>
+        <div class="quote" style="background: #fff3e0; border-color: #e65100;">
+          "Anticipamos una caída de 3-6 meses en tráfico orgánico y revenue por los cambios de URL al pasar de Magento a Shopify, pero NO sucedió. Todas las señales fueron positivas y han permanecido positivas desde el lanzamiento: engagement, CVR, AOV, velocidad del sitio, ranking SEO, revenue…"
+          <div class="quote-author" style="color: #e65100;">— CTO de POLYWOOD (sobre el miedo al SEO)</div>
+        </div>
+        <a class="case-link" href="https://www.shopify.com/case-studies/polywood" target="_blank">Ver case study completo →</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-brand">Jonathan Adler 🏡</div>
+          <div class="case-tags">
+            <span class="tag tag-decor">Decoración del hogar</span>
+            <span class="tag tag-usa">Internacional</span>
+          </div>
+        </div>
+        <p class="case-desc">Marca internacional de decoración del hogar y lifestyle. Migración a Shopify Plus con Verbal+Visual (partner). Tiendas online y físicas en EEUU y UK.</p>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-value">+163%</div>
+            <div class="metric-label">Revenue</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">+65%</div>
+            <div class="metric-label">Conversión</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">+17%</div>
+            <div class="metric-label">Valor medio pedido</div>
+          </div>
+        </div>
+        <a class="case-link" href="https://www.shopify.com/partners/blog/verbal-and-visual" target="_blank">Ver case study completo →</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-brand">La Maison Convertible 🛋️</div>
+          <div class="case-tags">
+            <span class="tag tag-magento">Magento → Shopify</span>
+            <span class="tag tag-furniture">Muebles</span>
+            <span class="tag tag-france">Francia 🇫🇷</span>
+          </div>
+        </div>
+        <p class="case-desc">Líder francés en sofás convertibles y muebles que ahorran espacio. +50 tiendas en toda Francia. Migración de Magento a Shopify en 2023 para unificar su estrategia omnicanal.</p>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-value">+100%</div>
+            <div class="metric-label">Ventas online</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">€50M+</div>
+            <div class="metric-label">Facturación anual</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">100%</div>
+            <div class="metric-label">Visitantes consultan web</div>
+          </div>
+        </div>
+        <a class="case-link" href="https://www.shopify.com/case-studies/la-maison-convertible" target="_blank">Ver case study completo →</a>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px;">
+        <div class="case-card" style="margin-bottom: 0;">
+          <div class="case-brand" style="margin-bottom: 8px;">Mocka 🪑</div>
+          <span class="tag tag-furniture" style="margin-bottom: 12px; display: inline-block;">Muebles</span>
+          <div class="metric" style="margin-top: 8px;">
+            <div class="metric-value">+31%</div>
+            <div class="metric-label">Ventas</div>
+          </div>
+        </div>
+        <div class="case-card" style="margin-bottom: 0;">
+          <div class="case-brand" style="margin-bottom: 8px;">Transformer Table 🪑</div>
+          <span class="tag tag-furniture" style="margin-bottom: 12px; display: inline-block;">Muebles</span>
+          <div class="metric" style="margin-top: 8px;">
+            <div class="metric-value">$100M+</div>
+            <div class="metric-label">Facturación alcanzada</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: SPANISH/EU BRANDS -->
+    <section id="spain">
+      <div class="section-label">🇪🇸 Marcado ibérico y europeo</div>
+      <h2 class="section-title">Marcas Españolas y Europeas en Shopify Plus</h2>
+      <p class="section-subtitle">Empresas cercanas al mercado de Decowood que ya están en Shopify Plus.</p>
+
+      <div class="case-card">
+        <div class="case-header">
+          <div class="case-brand">Cocunat 🧴</div>
+          <div class="case-tags">
+            <span class="tag tag-custom">Custom → Shopify</span>
+            <span class="tag tag-spain">España 🇪🇸</span>
+          </div>
+        </div>
+        <p class="case-desc">Marca española de belleza natural con tiendas en Barcelona, Madrid y Zaragoza. Pasaron de un stack 100% custom a Shopify. El resultado: equipo técnico reducido, expansión internacional sin proyectos de ingeniería.</p>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-value">12→6</div>
+            <div class="metric-label">Personas en equipo técnico</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">20+</div>
+            <div class="metric-label">Mercados sin ingeniería</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">-50%</div>
+            <div class="metric-label">Tiempo en ops</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value">1-2h</div>
+            <div class="metric-label">Nuevo POS setup</div>
+          </div>
+        </div>
+        <a class="case-link" href="https://www.shopify.com/case-studies/cocunat" target="_blank">Ver case study completo →</a>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="case-card" style="margin-bottom: 0;">
+          <div class="case-brand" style="margin-bottom: 8px;">Castañer 👡</div>
+          <div class="case-tags" style="margin-bottom: 12px;"><span class="tag tag-spain">España 🇪🇸</span></div>
+          <div class="metrics" style="grid-template-columns: 1fr;">
+            <div class="metric"><div class="metric-value">+30%</div><div class="metric-label">Ventas online</div></div>
+            <div class="metric"><div class="metric-value">+10%</div><div class="metric-label">Ventas en tienda</div></div>
+          </div>
+        </div>
+        <div class="case-card" style="margin-bottom: 0;">
+          <div class="case-brand" style="margin-bottom: 8px;">Serge Blanco 👔</div>
+          <div class="case-tags" style="margin-bottom: 12px;"><span class="tag tag-magento">Magento → Shopify</span> <span class="tag tag-france">Francia 🇫🇷</span></div>
+          <div class="metrics" style="grid-template-columns: 1fr;">
+            <div class="metric"><div class="metric-value">-80%</div><div class="metric-label">Costes plataforma</div></div>
+            <div class="metric"><div class="metric-value">5%</div><div class="metric-label">Tasa de conversión</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: SEO -->
+    <section id="seo">
+      <div class="section-label">📊 El tema clave</div>
+      <h2 class="section-title">SEO y Tráfico Orgánico: Desmontando el Mito</h2>
+      <p class="section-subtitle">El mayor miedo al migrar es perder orgánico. Aquí están los datos reales que demuestran lo contrario.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🔀</div>
+          <div class="stat-value">20M</div>
+          <div class="stat-label">Redirects 301 en Shopify Plus</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-value">309ms</div>
+          <div class="stat-label">Velocidad de carga Shopify</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📈</div>
+          <div class="stat-value">92%</div>
+          <div class="stat-label">Satisfacción post-migración</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-value">2.5×</div>
+          <div class="stat-label">Más rápido vs competidores</div>
+        </div>
+      </div>
+
+      <div class="seo-point">
+        <div class="seo-icon">🔒</div>
+        <div class="seo-content">
+          <h3>Shopify Plus soporta 20 millones de redirects 301</h3>
+          <p>Los redirects 301 son la clave para preservar el SEO. Shopify Plus permite hasta 20M de redirects, asegurando que cada URL antigua apunte correctamente a la nueva. PrestaShop no ofrece nada comparable de forma nativa.</p>
+        </div>
+      </div>
+
+      <div class="seo-point">
+        <div class="seo-icon">⚡</div>
+        <div class="seo-content">
+          <h3>Velocidad = Rankings</h3>
+          <p>Google usa Core Web Vitals como factor de ranking. Shopify carga en 309ms de media — 2.5× más rápido que WooCommerce (776ms) y significativamente más rápido que PrestaShop. Más velocidad = mejor posicionamiento.</p>
+        </div>
+      </div>
+
+      <div class="seo-point">
+        <div class="seo-icon">🎯</div>
+        <div class="seo-content">
+          <h3>POLYWOOD: 0 caída de orgánico</h3>
+          <p>Con 150.000+ variantes de producto, POLYWOOD anticipó una caída de 3-6 meses en orgánico. El resultado real: <strong>cero caída</strong>. Todas las métricas fueron positivas desde el día 1 — SEO, engagement, conversión, revenue.</p>
+        </div>
+      </div>
+
+      <div class="seo-point">
+        <div class="seo-icon">📈</div>
+        <div class="seo-content">
+          <h3>Willemse: +10% orgánico tras migrar</h3>
+          <p>No solo no perdió tráfico orgánico, sino que lo incrementó un 10% el trimestre posterior a la migración de PrestaShop a Shopify Plus.</p>
+        </div>
+      </div>
+
+      <div class="seo-point">
+        <div class="seo-icon">🔧</div>
+        <div class="seo-content">
+          <h3>Proceso controlado con checklist SEO</h3>
+          <p>La migración SEO sigue 5 fases: auditoría pre-migración, mapeo 1:1 de redirects, migración de metadata y datos estructurados, validación QA, y monitorización post-lanzamiento. No es improvisación — es ingeniería.</p>
+        </div>
+      </div>
+
+      <div class="seo-point">
+        <div class="seo-icon">🗓️</div>
+        <div class="seo-content">
+          <h3>Recuperación completa en semanas, no meses</h3>
+          <p>Para sitios grandes, el tráfico se recupera completamente en semanas a pocos meses. Para sitios medianos, a menudo en semanas. Y con ejecución profesional, muchos no experimentan caída alguna.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: COMPARISON -->
+    <section id="comparativa">
+      <div class="section-label">⚖️ Frente a frente</div>
+      <h2 class="section-title">PrestaShop vs Shopify Plus</h2>
+      <p class="section-subtitle">Comparativa directa en los aspectos que más importan a un negocio como Decowood.</p>
+
+      <table class="comparison">
+        <thead>
+          <tr>
+            <th>Capacidad</th>
+            <th>PrestaShop</th>
+            <th>Shopify Plus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Hosting y seguridad</strong></td>
+            <td class="no">Auto-gestionado (riesgo)</td>
+            <td class="yes">✅ Incluido, PCI-DSS L1</td>
+          </tr>
+          <tr>
+            <td><strong>Uptime Black Friday</strong></td>
+            <td class="no">Caídas frecuentes</td>
+            <td class="yes">✅ 99.99% garantizado</td>
+          </tr>
+          <tr>
+            <td><strong>Redirects 301</strong></td>
+            <td>Manual / limitado</td>
+            <td class="yes">✅ Hasta 20 millones</td>
+          </tr>
+          <tr>
+            <td><strong>Velocidad de carga</strong></td>
+            <td>Variable, depende del hosting</td>
+            <td class="yes">✅ 309ms de media</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-mercado / idiomas</strong></td>
+            <td>Requiere módulos + config</td>
+            <td class="yes">✅ Shopify Markets nativo</td>
+          </tr>
+          <tr>
+            <td><strong>Checkout optimizado</strong></td>
+            <td>Básico</td>
+            <td class="yes">✅ Shop Pay (+50% más rápido)</td>
+          </tr>
+          <tr>
+            <td><strong>B2B nativo</strong></td>
+            <td class="no">No nativo</td>
+            <td class="yes">✅ B2B on Shopify</td>
+          </tr>
+          <tr>
+            <td><strong>POS / Tiendas físicas</strong></td>
+            <td class="no">No integrado</td>
+            <td class="yes">✅ Shopify POS</td>
+          </tr>
+          <tr>
+            <td><strong>Automatización</strong></td>
+            <td>Módulos de terceros</td>
+            <td class="yes">✅ Shopify Flow nativo</td>
+          </tr>
+          <tr>
+            <td><strong>Ecosistema de apps</strong></td>
+            <td>~4.000 módulos</td>
+            <td class="yes">✅ 13.000+ apps verificadas</td>
+          </tr>
+          <tr>
+            <td><strong>Dependencia de developers</strong></td>
+            <td class="no">Alta para cambios básicos</td>
+            <td class="yes">✅ Autonomía del equipo</td>
+          </tr>
+          <tr>
+            <td><strong>Soporte 24/7</strong></td>
+            <td class="no">Comunidad</td>
+            <td class="yes">✅ Soporte dedicado Plus</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION: CHECKLIST -->
+    <section id="checklist">
+      <div class="section-label">✅ Proceso</div>
+      <h2 class="section-title">Checklist de Migración SEO</h2>
+      <p class="section-subtitle">Así es como se ejecuta una migración profesional sin perder orgánico.</p>
+
+      <div class="checklist">
+        <div class="checklist-header">Fase 1 — Preparación y Auditoría</div>
+        <div class="checklist-item"><span class="check">✓</span> Crawl completo del sitio actual (Screaming Frog / Ahrefs)</div>
+        <div class="checklist-item"><span class="check">✓</span> Exportar top URLs de Google Analytics y Search Console</div>
+        <div class="checklist-item"><span class="check">✓</span> Identificar y priorizar páginas con más tráfico orgánico y backlinks</div>
+        <div class="checklist-item"><span class="check">✓</span> Backup completo de metadata: titles, descriptions, H1s, datos estructurados</div>
+        <div class="checklist-item"><span class="check">✓</span> Planificar nueva estructura de URLs en Shopify</div>
+      </div>
+
+      <div class="checklist" style="margin-top: 16px;">
+        <div class="checklist-header">Fase 2 — Mapeo y Migración</div>
+        <div class="checklist-item"><span class="check">✓</span> Crear mapeo 1:1 de redirects 301 (URL antigua → URL nueva)</div>
+        <div class="checklist-item"><span class="check">✓</span> Migrar productos con titles, descriptions y metadata intactos</div>
+        <div class="checklist-item"><span class="check">✓</span> Migrar colecciones/categorías preservando estructura SEO</div>
+        <div class="checklist-item"><span class="check">✓</span> Migrar blog posts y landing pages con sus enlaces internos</div>
+        <div class="checklist-item"><span class="check">✓</span> Configurar canonical tags y datos estructurados (Schema)</div>
+      </div>
+
+      <div class="checklist" style="margin-top: 16px;">
+        <div class="checklist-header">Fase 3 — Validación y Lanzamiento</div>
+        <div class="checklist-item"><span class="check">✓</span> Crawl del nuevo sitio: verificar analytics, robots.txt, noindex, canonicals</div>
+        <div class="checklist-item"><span class="check">✓</span> Comprobar que enlaces internos apuntan a URLs nuevas (no a las viejas)</div>
+        <div class="checklist-item"><span class="check">✓</span> Verificar imágenes, alt text, y velocidad de carga</div>
+        <div class="checklist-item"><span class="check">✓</span> Configurar hreflang para múltiples idiomas/mercados</div>
+        <div class="checklist-item"><span class="check">✓</span> Cargar redirects 301 en Shopify</div>
+      </div>
+
+      <div class="checklist" style="margin-top: 16px;">
+        <div class="checklist-header">Fase 4 — Monitorización Post-Lanzamiento</div>
+        <div class="checklist-item"><span class="check">✓</span> Monitorizar errores 404 diariamente la primera semana</div>
+        <div class="checklist-item"><span class="check">✓</span> Seguimiento de rankings y tráfico de páginas clave</div>
+        <div class="checklist-item"><span class="check">✓</span> Mantener redirects activos mínimo 1 año (idealmente indefinidamente)</div>
+        <div class="checklist-item"><span class="check">✓</span> Revisar Google Search Console para problemas de indexación</div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta">
+      <h2>¿Listo para dar el siguiente paso?</h2>
+      <p>Nuestro equipo de ventas de Shopify Plus está disponible para resolver cualquier duda técnica sobre la migración de Decowood.</p>
+      <a class="cta-btn" href="mailto:joachim.antonsen@shopify.com?subject=Decowood%20-%20Migración%20a%20Shopify%20Plus">Contactar con Joachim →</a>
+    </div>
+
+  </div>
+
+  <footer>
+    Preparado por <a href="mailto:joachim.antonsen@shopify.com">Joachim Antonsen</a> · Shopify · Lead Partner Manager EMEA<br>
+    Todos los datos provienen de case studies públicos de <a href="https://www.shopify.com/case-studies" target="_blank">shopify.com/case-studies</a>
+  </footer>
+
+</body>
+</html>
